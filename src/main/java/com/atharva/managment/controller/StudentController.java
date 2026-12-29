@@ -21,8 +21,8 @@ public class StudentController {
 	// this is constructor dependency injection //
 	public StudentController(StudentService studentService) {
 		this.studentService=studentService;
-	}
-	
+	}   
+	 
 	// Add Students
 	
 	@PostMapping("/add")

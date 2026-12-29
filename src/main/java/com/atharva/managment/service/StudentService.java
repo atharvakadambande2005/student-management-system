@@ -25,7 +25,7 @@ public class StudentService {
     // Get all students
     public List<Student> getAllStudents() {
         return studentRepository.findAll();
-    }
+    }   
 
     // Get student by ID
     public Student getStudentById(Long id) {

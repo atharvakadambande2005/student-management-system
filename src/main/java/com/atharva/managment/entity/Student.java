@@ -6,7 +6,7 @@ import jakarta.persistence.*;
 
 @Entity
 @Table(name = "students")
-public class Student {
+public class Student {  
                     
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -23,7 +23,7 @@ public class Student {
         this.name = name;
         this.email = email;
         this.course = course;
-    }
+    }    
 
     public Long getId() {
         return id;
