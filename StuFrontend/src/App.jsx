@@ -1,4 +1,3 @@
-
 import { useState } from 'react'
 
 function App() {
@@ -8,8 +7,9 @@ function App() {
   const [email, setEmail] = useState('')
   const [course, setCourse] = useState('')
   const [students, setStudents] = useState([])
+  const [editingIndex, setEditingIndex] = useState(null)
 
-  const addStudent = () => {
+  const saveStudent = () => {
 
     const newStudent = {
       name: name,
@@ -17,18 +17,55 @@ function App() {
       course: course
     }
 
-    setStudents([...students, newStudent])
+    if (editingIndex !== null) {
 
-    setName('')
-    setEmail('')
-    setCourse('')
+      const updatedStudents = [...students]
+      updatedStudents[editingIndex] = newStudent
+
+      setStudents(updatedStudents)
+      setEditingIndex(null)
+
+    } else {
+
+      setStudents([...students, newStudent])
+
+    }
+
+    clearForm()
     setShowForm(false)
+  }
+
+  const editStudent = (index) => {
+
+    const student = students[index]
+
+    setName(student.name)
+    setEmail(student.email)
+    setCourse(student.course)
+
+    setEditingIndex(index)
+    setShowForm(true)
+  }
+
+  const deleteStudent = (index) => {
+
+    const updatedStudents = students.filter(
+      (student, i) => i !== index
+    )
+
+    setStudents(updatedStudents)
   }
 
   const clearForm = () => {
     setName('')
     setEmail('')
     setCourse('')
+  }
+
+  const openAddForm = () => {
+    clearForm()
+    setEditingIndex(null)
+    setShowForm(true)
   }
 
   return (
@@ -40,15 +77,18 @@ function App() {
 
       <button
         className="btn btn-primary"
-        onClick={() => setShowForm(true)}
+        onClick={openAddForm}
       >
         Add Student
       </button>
 
       {showForm && (
+
         <div className="card p-4 mt-4">
 
-          <h4>Add New Student</h4>
+          <h4>
+            {editingIndex !== null ? 'Edit Student' : 'Add New Student'}
+          </h4>
 
           <input
             type="text"
@@ -78,9 +118,9 @@ function App() {
 
             <button
               className="btn btn-dark"
-              onClick={addStudent}
+              onClick={saveStudent}
             >
-              Save Student
+              {editingIndex !== null ? 'Update Student' : 'Save Student'}
             </button>
 
             <button
@@ -93,6 +133,7 @@ function App() {
           </div>
 
         </div>
+
       )}
 
       <h3 className="mt-5 mb-3">Student List</h3>
@@ -104,17 +145,40 @@ function App() {
             <th>Name</th>
             <th>Email</th>
             <th>Course</th>
+            <th>Actions</th>
           </tr>
         </thead>
 
         <tbody>
 
           {students.map((student, index) => (
+
             <tr key={index}>
+
               <td>{student.name}</td>
               <td>{student.email}</td>
               <td>{student.course}</td>
+
+              <td>
+
+                <button
+                  className="btn btn-warning btn-sm me-2"
+                  onClick={() => editStudent(index)}
+                >
+                  Edit
+                </button>
+
+                <button
+                  className="btn btn-danger btn-sm"
+                  onClick={() => deleteStudent(index)}
+                >
+                  Delete
+                </button>
+
+              </td>
+
             </tr>
+
           ))}
 
         </tbody>
